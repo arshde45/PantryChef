@@ -29,22 +29,192 @@
         <!--Recipes-->
         <scene sceneID="qRA-ud-mu8">
             <objects>
-                <viewController title="Recipes" id="4Bm-5g-48w" sceneMemberID="viewController">
+                <viewController title="Recipes" id="4Bm-5g-48w" customClass="RecipeListViewController" customModule="PantryChef" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="tQW-Vt-PWp">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search recipes" translatesAutoresizingMaskIntoConstraints="NO" id="B3x-8R-q1F">
+                                <rect key="frame" x="12" y="165" width="369" height="64"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <outlet property="delegate" destination="4Bm-5g-48w" id="Qfe-J5-tdD"/>
+                                </connections>
+                            </searchBar>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="75a-eU-pGW">
+                                <rect key="frame" x="20" y="241" width="353" height="32"/>
+                                <segments>
+                                    <segment title="My Recipes"/>
+                                    <segment title="Discover"/>
+                                </segments>
+                                <connections>
+                                    <action selector="viewChangedWithSender:" destination="4Bm-5g-48w" eventType="valueChanged" id="PZL-uD-NQV"/>
+                                </connections>
+                            </segmentedControl>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="6 recipes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zy5-re-Tzn">
+                                <rect key="frame" x="20" y="741" width="57" height="16"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="76" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="r5C-Se-aeP">
+                                <rect key="frame" x="20" y="288" width="353" height="451"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="recipecell" id="8fB-b9-fKM" customClass="RecipeCell" customModule="PantryChef" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="353" height="76"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="8fB-b9-fKM" id="BHC-Ih-kr8">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="76"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pasta" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xV5-uY-2TK">
+                                                    <rect key="frame" x="0.0" y="16" width="43" height="21"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Lunch · 15 min" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0dC-U0-cLA">
+                                                    <rect key="frame" x="0.0" y="45" width="88" height="16"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="xV5-uY-2TK" firstAttribute="leading" secondItem="BHC-Ih-kr8" secondAttribute="leading" id="8PG-4d-ltz"/>
+                                                <constraint firstItem="xV5-uY-2TK" firstAttribute="top" secondItem="BHC-Ih-kr8" secondAttribute="top" constant="16" id="yav-Vb-ytZ"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="lblDetail" destination="0dC-U0-cLA" id="aSK-gh-CRK"/>
+                                            <outlet property="lblName" destination="xV5-uY-2TK" id="EFM-P0-cfo"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="4Bm-5g-48w" id="65U-2i-gdW"/>
+                                    <outlet property="delegate" destination="4Bm-5g-48w" id="WzD-iS-e9K"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="Lje-BJ-F2S"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="r5C-Se-aeP" firstAttribute="top" secondItem="75a-eU-pGW" secondAttribute="bottom" constant="16" id="2IQ-BT-SUl"/>
+                            <constraint firstItem="Lje-BJ-F2S" firstAttribute="bottom" secondItem="zy5-re-Tzn" secondAttribute="bottom" constant="12" id="IqN-sG-QoK"/>
+                            <constraint firstItem="Lje-BJ-F2S" firstAttribute="trailing" secondItem="B3x-8R-q1F" secondAttribute="trailing" constant="12" id="JWO-ju-awx"/>
+                            <constraint firstItem="75a-eU-pGW" firstAttribute="leading" secondItem="Lje-BJ-F2S" secondAttribute="leading" constant="20" id="PEf-Qw-JWk"/>
+                            <constraint firstItem="r5C-Se-aeP" firstAttribute="leading" secondItem="Lje-BJ-F2S" secondAttribute="leading" constant="20" id="Pqk-j3-Ad9"/>
+                            <constraint firstItem="zy5-re-Tzn" firstAttribute="leading" secondItem="Lje-BJ-F2S" secondAttribute="leading" constant="20" id="Zwd-y1-wOa"/>
+                            <constraint firstItem="Lje-BJ-F2S" firstAttribute="bottom" secondItem="r5C-Se-aeP" secondAttribute="bottom" constant="30" id="aIl-Tb-Vtb"/>
+                            <constraint firstItem="B3x-8R-q1F" firstAttribute="top" secondItem="Lje-BJ-F2S" secondAttribute="top" id="f7d-jX-L5L"/>
+                            <constraint firstItem="Lje-BJ-F2S" firstAttribute="trailing" secondItem="75a-eU-pGW" secondAttribute="trailing" constant="20" id="igV-dT-fHW"/>
+                            <constraint firstItem="75a-eU-pGW" firstAttribute="top" secondItem="B3x-8R-q1F" secondAttribute="bottom" constant="12" id="peI-pK-9tj"/>
+                            <constraint firstItem="Lje-BJ-F2S" firstAttribute="trailing" secondItem="r5C-Se-aeP" secondAttribute="trailing" constant="20" id="vEG-0d-r80"/>
+                            <constraint firstItem="B3x-8R-q1F" firstAttribute="leading" secondItem="Lje-BJ-F2S" secondAttribute="leading" constant="12" id="zU5-od-QUD"/>
+                        </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Pantry" id="gSj-2Y-aW4"/>
+                    <navigationItem key="navigationItem" title="Recipes" id="gSj-2Y-aW4">
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="G2V-NC-UXX"/>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="lblCount" destination="zy5-re-Tzn" id="6LQ-RR-ktB"/>
+                        <outlet property="mySearchBar" destination="B3x-8R-q1F" id="yBX-yd-GgD"/>
+                        <outlet property="myTableView" destination="r5C-Se-aeP" id="204-xp-DOn"/>
+                        <outlet property="segView" destination="75a-eU-pGW" id="gC1-R3-xIL"/>
+                        <segue destination="n9M-t3-BfB" kind="show" identifier="ListSegueToDiscover" id="WSg-ln-sNr"/>
+                        <segue destination="81P-WR-rl4" kind="show" identifier="ListSegueToDetail" id="DBk-bi-Ot1"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nDU-nT-ZC8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1031" y="125"/>
+            <point key="canvasLocation" x="1029.7709923664122" y="124.64788732394366"/>
+        </scene>
+        <!--Web View Controller-->
+        <scene sceneID="IyJ-Hy-Y5B">
+            <objects>
+                <viewController id="n9M-t3-BfB" customClass="WebViewController" customModule="PantryChef" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="UBU-TG-L5u">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <wkWebView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="23X-Ne-2sm">
+                                <rect key="frame" x="0.0" y="165" width="393" height="604"/>
+                                <color key="backgroundColor" red="0.36078431370000003" green="0.38823529410000002" blue="0.4039215686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <wkWebViewConfiguration key="configuration">
+                                    <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" none="YES"/>
+                                    <wkPreferences key="preferences"/>
+                                </wkWebViewConfiguration>
+                            </wkWebView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="5ag-0i-qht">
+                                <rect key="frame" x="178" y="407.66666666666669" width="37" height="37"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="2bH-jo-iZj"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="2bH-jo-iZj" firstAttribute="bottom" secondItem="23X-Ne-2sm" secondAttribute="bottom" id="331-02-MvD"/>
+                            <constraint firstItem="23X-Ne-2sm" firstAttribute="leading" secondItem="2bH-jo-iZj" secondAttribute="leading" id="7ov-uP-ZrB"/>
+                            <constraint firstItem="2bH-jo-iZj" firstAttribute="trailing" secondItem="23X-Ne-2sm" secondAttribute="trailing" id="Dyf-Vu-NhZ"/>
+                            <constraint firstItem="5ag-0i-qht" firstAttribute="centerX" secondItem="UBU-TG-L5u" secondAttribute="centerX" id="Pwl-zE-JaU"/>
+                            <constraint firstItem="5ag-0i-qht" firstAttribute="centerY" secondItem="UBU-TG-L5u" secondAttribute="centerY" id="hPQ-6f-i1y"/>
+                            <constraint firstItem="23X-Ne-2sm" firstAttribute="top" secondItem="2bH-jo-iZj" secondAttribute="top" id="wDE-A2-Nno"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="J3a-sa-weh"/>
+                    <connections>
+                        <outlet property="activity" destination="5ag-0i-qht" id="hqu-OX-GRW"/>
+                        <outlet property="myWebView" destination="23X-Ne-2sm" id="NYX-vg-i3E"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Xrj-uU-chv" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1769" y="125"/>
+        </scene>
+        <!--Recipe Detail View Controller-->
+        <scene sceneID="eFT-qg-QPA">
+            <objects>
+                <viewController storyboardIdentifier="RecipeDetailVC" id="81P-WR-rl4" customClass="RecipeDetailViewController" customModule="PantryChef" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="tPg-pp-vps">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Fd4-ja-qrU">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Gei-v8-2qz"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="GEd-eN-Jlr"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="zqz-dZ-Wfi"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Fd4-ja-qrU" firstAttribute="top" secondItem="zqz-dZ-Wfi" secondAttribute="top" id="7Im-ig-1n0"/>
+                            <constraint firstItem="zqz-dZ-Wfi" firstAttribute="trailing" secondItem="Fd4-ja-qrU" secondAttribute="trailing" id="Mf4-bw-t1s"/>
+                            <constraint firstItem="Fd4-ja-qrU" firstAttribute="leading" secondItem="zqz-dZ-Wfi" secondAttribute="leading" id="OD6-TM-hdL"/>
+                            <constraint firstItem="zqz-dZ-Wfi" firstAttribute="bottom" secondItem="Fd4-ja-qrU" secondAttribute="bottom" id="yP1-P1-cSr"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="R5e-Rv-dIJ"/>
+                    <connections>
+                        <outlet property="myScrollView" destination="Fd4-ja-qrU" id="Hf1-JX-69l"/>
+                        <segue destination="n9M-t3-BfB" kind="show" identifier="DetailSegueToSource" id="G0i-S1-saA"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="YfC-bn-sZs" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2682" y="125"/>
         </scene>
     </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="G0i-S1-saA"/>
+    </inferredMetricsTieBreakers>
     <resources>
         <image name="book" catalog="system" width="128" height="103"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

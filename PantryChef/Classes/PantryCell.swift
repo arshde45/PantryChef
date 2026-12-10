@@ -25,4 +25,4 @@ class PantryCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
     }
-}
+} 

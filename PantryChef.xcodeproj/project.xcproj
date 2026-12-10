@@ -29,6 +29,7 @@
       "kind": "group",
       "name": "Frameworks",
       "children": [
+        { "path": "<SDK>/System/Library/Frameworks/WebKit.framework", "target-membership": [ "PantryChef/frameworks" ] },
         { "path": "<SDK>/usr/lib/libsqlite3.tbd", "target-membership": [ "PantryChef/frameworks" ] },
       ],
     }, {
@@ -57,6 +58,7 @@
         "CURRENT_PROJECT_VERSION": "1",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "PantryChef/Info.plist",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "PantryChef uses the camera to scan product barcodes.",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
         "INFOPLIST_KEY_UIMainStoryboardFile": "Main",

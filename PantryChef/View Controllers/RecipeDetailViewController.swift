@@ -1,0 +1,283 @@
+//
+//  RecipeDetailViewController.swift
+//  PantryChef
+//
+//  Created by Abhishek Abhishek on 2026-12-10.
+//
+import UIKit
+
+class RecipeDetailViewController: UIViewController {
+
+    // MARK: - Fields
+
+    /// Shared app delegate. Holds the ID of the recipe that was tapped.
+    let mainDelegate = UIApplication.shared.delegate as! AppDelegate
+
+    /// Finds the recipe by its ID.
+    let recipeStore = RecipeStore()
+
+    /// The recipe being shown.
+    var recipe : Recipe?
+
+    /// Scrolls the whole screen, because long recipes don't fit on one page.
+    @IBOutlet var myScrollView : UIScrollView!
+
+    /// Holds every piece of the screen, top to bottom.
+    let contentStack = UIStackView()
+
+    /// Recipe photo, or a grey placeholder when there is none.
+    let imgRecipe = UIImageView()
+
+    /// Recipe name in large bold text.
+    let lblTitle = UILabel()
+
+    /// Info line, e.g. "Lunch · 2 servings · 15 min prep time".
+    let lblMeta = UILabel()
+
+    /// Ingredient rows (name on the left, amount on the right).
+    let stkIngredients = UIStackView()
+
+    /// Numbered step rows.
+    let stkSteps = UIStackView()
+
+    /// Opens the original recipe web page.
+    let btnViewSource = UIButton(type: .system)
+
+    /// Adds ingredients the pantry is missing to the shopping list.
+    let btnAddMissing = UIButton(type: .system)
+
+    // MARK: - View Lifecycle
+
+    /// Builds the layout once when the screen is created.
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // A big title would repeat the recipe name shown below it.
+        navigationItem.largeTitleDisplayMode = .never
+        buildLayout()
+    }
+
+    /// Fills the screen with the selected recipe every time it appears.
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // Look the recipe up fresh, in case the list was reloaded meanwhile.
+        recipe = recipeStore.findRecipe(recipeID: mainDelegate.selectedRecipeID)
+        showRecipe()
+    }
+
+    // MARK: - Layout
+
+    /// Creates the stack of views inside the scroll view.
+    func buildLayout()
+    {
+        contentStack.axis = .vertical
+        contentStack.spacing = 12
+        contentStack.translatesAutoresizingMaskIntoConstraints = false
+        myScrollView.addSubview(contentStack)
+
+        // Pinning to the content guide lets it scroll up and down; the width
+        // rule stops it scrolling sideways. 20 pt sides match the rest of the app.
+        NSLayoutConstraint.activate([
+            contentStack.topAnchor.constraint(equalTo: myScrollView.contentLayoutGuide.topAnchor, constant: 8),
+            contentStack.bottomAnchor.constraint(equalTo: myScrollView.contentLayoutGuide.bottomAnchor, constant: -20),
+            contentStack.leadingAnchor.constraint(equalTo: myScrollView.contentLayoutGuide.leadingAnchor, constant: 20),
+            contentStack.trailingAnchor.constraint(equalTo: myScrollView.contentLayoutGuide.trailingAnchor, constant: -20),
+            contentStack.widthAnchor.constraint(equalTo: myScrollView.frameLayoutGuide.widthAnchor, constant: -40)
+        ])
+
+        // Photo box
+        imgRecipe.backgroundColor = .secondarySystemBackground
+        imgRecipe.layer.cornerRadius = 12
+        imgRecipe.clipsToBounds = true
+        imgRecipe.heightAnchor.constraint(equalToConstant: 180).isActive = true
+
+        // Title and info line
+        lblTitle.font = UIFont.systemFont(ofSize: 28, weight: .bold)
+        lblTitle.numberOfLines = 0
+        lblMeta.font = UIFont.systemFont(ofSize: 13)
+        lblMeta.textColor = .secondaryLabel
+        lblMeta.numberOfLines = 0
+
+        // Lists
+        stkIngredients.axis = .vertical
+        stkIngredients.spacing = 8
+        stkSteps.axis = .vertical
+        stkSteps.spacing = 10
+
+        // Buttons
+        var sourceConfig = UIButton.Configuration.gray()
+        sourceConfig.title = "View Source"
+        btnViewSource.configuration = sourceConfig
+        btnViewSource.heightAnchor.constraint(equalToConstant: 50).isActive = true
+        btnViewSource.addTarget(self, action: #selector(viewSource), for: .primaryActionTriggered)
+
+        var missingConfig = UIButton.Configuration.filled()
+        missingConfig.title = "Add Missing to Shopping List"
+        btnAddMissing.configuration = missingConfig
+        btnAddMissing.heightAnchor.constraint(equalToConstant: 50).isActive = true
+        btnAddMissing.addTarget(self, action: #selector(addMissing), for: .primaryActionTriggered)
+
+        // Top-to-bottom order, matching the Figma design.
+        contentStack.addArrangedSubview(imgRecipe)
+        contentStack.addArrangedSubview(lblTitle)
+        contentStack.addArrangedSubview(lblMeta)
+        contentStack.addArrangedSubview(makeHeader(text: "Ingredients"))
+        contentStack.addArrangedSubview(stkIngredients)
+        contentStack.addArrangedSubview(makeHeader(text: "Steps"))
+        contentStack.addArrangedSubview(stkSteps)
+        contentStack.addArrangedSubview(btnViewSource)
+        contentStack.addArrangedSubview(btnAddMissing)
+
+        // Extra space so the sections read as separate blocks.
+        contentStack.setCustomSpacing(4, after: lblTitle)
+        contentStack.setCustomSpacing(24, after: lblMeta)
+        contentStack.setCustomSpacing(24, after: stkIngredients)
+        contentStack.setCustomSpacing(24, after: stkSteps)
+    }
+
+    /// Makes a bold section heading such as "Ingredients".
+    func makeHeader(text : String) -> UILabel
+    {
+        let label = UILabel()
+        label.text = text
+        label.font = UIFont.systemFont(ofSize: 20, weight: .semibold)
+        return label
+    }
+
+    /// Makes one ingredient row: name on the left, amount on the right.
+    func makeIngredientRow(name : String, amount : String) -> UIView
+    {
+        let lblName = UILabel()
+        lblName.text = name
+        lblName.font = UIFont.systemFont(ofSize: 15)
+
+        let lblAmount = UILabel()
+        lblAmount.text = amount
+        lblAmount.font = UIFont.systemFont(ofSize: 15)
+        lblAmount.textColor = .secondaryLabel
+        lblAmount.textAlignment = .right
+
+        let row = UIStackView(arrangedSubviews: [lblName, lblAmount])
+        row.axis = .horizontal
+        row.distribution = .fill
+        return row
+    }
+
+    /// Makes one numbered step row: green number, then wrapped text.
+    func makeStepRow(number : Int, text : String) -> UIView
+    {
+        let lblNumber = UILabel()
+        lblNumber.text = "\(number)."
+        lblNumber.font = UIFont.boldSystemFont(ofSize: 15)
+        lblNumber.textColor = UIColor(named: "AccentColor") ?? .systemGreen
+        // Keeps the number column narrow so the text gets the space.
+        lblNumber.setContentHuggingPriority(.required, for: .horizontal)
+        // Never let long step text squeeze the number out of view.
+        lblNumber.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+        let lblStep = UILabel()
+        lblStep.text = text
+        lblStep.font = UIFont.systemFont(ofSize: 15)
+        lblStep.numberOfLines = 0
+
+        let row = UIStackView(arrangedSubviews: [lblNumber, lblStep])
+        row.axis = .horizontal
+        row.spacing = 10
+        row.alignment = .top
+        return row
+    }
+
+    /// Removes every row from a stack, so a reload doesn't add duplicates.
+    func clearRows(stack : UIStackView)
+    {
+        for row in stack.arrangedSubviews {
+            stack.removeArrangedSubview(row)
+            row.removeFromSuperview()
+        }
+    }
+
+    // MARK: - Showing the Recipe
+
+    /// Puts the selected recipe's details on screen.
+    func showRecipe()
+    {
+        guard let recipe = recipe else {
+            lblTitle.text = "Recipe not found"
+            return
+        }
+
+        lblTitle.text = recipe.name
+        lblMeta.text = recipe.metadataText()
+        showPhoto(recipeID: recipe.id ?? 0)
+        showIngredients()
+
+        clearRows(stack: stkSteps)
+        let steps = recipe.stepsArray()
+        for i in 0..<steps.count {
+            stkSteps.addArrangedSubview(makeStepRow(number: i + 1, text: steps[i] as! String))
+        }
+
+        // No link means nothing to open.
+        btnViewSource.isEnabled = !(recipe.sourceURL ?? "").isEmpty
+    }
+
+    /// Shows the saved photo if Add Recipe stored one, otherwise a placeholder icon.
+    func showPhoto(recipeID : Int)
+    {
+        let documentsDir = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0]
+        let photoPath = documentsDir.appending("/recipe_\(recipeID).jpg")
+
+        if let photo = UIImage(contentsOfFile: photoPath) {
+            imgRecipe.image = photo
+            imgRecipe.contentMode = .scaleAspectFill
+        } else {
+            imgRecipe.image = UIImage(systemName: "photo")
+            imgRecipe.tintColor = .tertiaryLabel
+            // A small centred icon looks like a placeholder, not a stretched picture.
+            imgRecipe.contentMode = .center
+        }
+    }
+
+    /// Lists the recipe's ingredients. Completed in A5 with Savleen's IngredientStore.
+    func showIngredients()
+    {
+        clearRows(stack: stkIngredients)
+        let lblWaiting = UILabel()
+        lblWaiting.text = "Ingredients will appear here."
+        lblWaiting.font = UIFont.systemFont(ofSize: 15)
+        lblWaiting.textColor = .secondaryLabel
+        stkIngredients.addArrangedSubview(lblWaiting)
+    }
+
+    // MARK: - Buttons
+
+    /// Opens the original recipe page in the web view.
+    @objc func viewSource()
+    {
+        performSegue(withIdentifier: "DetailSegueToSource", sender: self)
+    }
+
+    /// Adds missing ingredients to the shopping list. Completed in A5.
+    @objc func addMissing()
+    {
+        showAlert(title: "Coming soon", message: "This will work once the Shopping List is connected.")
+    }
+
+    /// Shows a simple alert with an OK button.
+    func showAlert(title : String, message : String)
+    {
+        let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alertController.addAction(UIAlertAction(title: "OK", style: .cancel, handler: nil))
+        present(alertController, animated: true)
+    }
+
+    // MARK: - Navigation
+
+    /// Gives the web view the recipe's own link before it opens.
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "DetailSegueToSource" {
+            let webScreen = segue.destination as! WebViewController
+            webScreen.urlString = recipe?.sourceURL ?? "https://www.allrecipes.com"
+            webScreen.title = "Source"
+        }
+    }
+} 
