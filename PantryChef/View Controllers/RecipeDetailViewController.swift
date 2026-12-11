@@ -5,8 +5,9 @@
 //  Created by Abhishek Abhishek on 2026-12-10.
 //
 import UIKit
+import AVFoundation
 
-class RecipeDetailViewController: UIViewController {
+class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate {
 
     // MARK: - Fields
 
@@ -45,6 +46,9 @@ class RecipeDetailViewController: UIViewController {
 
     /// Adds ingredients the pantry is missing to the shopping list.
     let btnAddMissing = UIButton(type: .system)
+    
+    /// Reads the recipe out loud (iOS text-to-speech, not covered in class).
+    let speechSynthesizer = AVSpeechSynthesizer()
 
     // MARK: - View Lifecycle
 
@@ -54,8 +58,18 @@ class RecipeDetailViewController: UIViewController {
         // A big title would repeat the recipe name shown below it.
         navigationItem.largeTitleDisplayMode = .never
         buildLayout()
+        // Lets this class hear when speaking finishes, to reset the button.
+        speechSynthesizer.delegate = self
+        updateSpeakButton(isSpeaking: false)
     }
 
+    /// Stops reading when the user leaves the screen.
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        // Talking about a recipe that is no longer on screen would be confusing.
+        speechSynthesizer.stopSpeaking(at: .immediate)
+    }
+    
     /// Fills the screen with the selected recipe every time it appears.
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -134,6 +148,8 @@ class RecipeDetailViewController: UIViewController {
         contentStack.setCustomSpacing(24, after: stkSteps)
     }
 
+    
+    
     /// Makes a bold section heading such as "Ingredients".
     func makeHeader(text : String) -> UILabel
     {
@@ -268,6 +284,55 @@ class RecipeDetailViewController: UIViewController {
         let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
         alertController.addAction(UIAlertAction(title: "OK", style: .cancel, handler: nil))
         present(alertController, animated: true)
+    }
+    
+    // MARK: - Read Aloud
+
+    /// Shows a speaker icon, or a stop icon while reading.
+    func updateSpeakButton(isSpeaking : Bool)
+    {
+        let iconName = isSpeaking ? "stop.circle" : "speaker.wave.2"
+        navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: iconName), style: .plain, target: self, action: #selector(readAloud))
+    }
+
+    /// Starts reading the recipe out loud, or stops if it is already reading.
+    @objc func readAloud()
+    {
+        if speechSynthesizer.isSpeaking {
+            speechSynthesizer.stopSpeaking(at: .immediate)
+            updateSpeakButton(isSpeaking: false)
+            return
+        }
+
+        guard let recipe = recipe else {
+            return
+        }
+
+        // Build one script: the name, then each step with its number, so the
+        // listener knows where they are without looking at the screen.
+        var script = "\(recipe.name ?? ""). "
+        let steps = recipe.stepsArray()
+        for i in 0..<steps.count {
+            script += "Step \(i + 1). \(steps[i] as! String) "
+        }
+
+        // Playback mode makes the voice audible even when the silent switch is on.
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+
+        let utterance = AVSpeechUtterance(string: script)
+        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate
+
+        speechSynthesizer.speak(utterance)
+        updateSpeakButton(isSpeaking: true)
+    }
+
+    /// Called by the synthesizer when it reaches the end of the recipe.
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        // The synthesizer reports from a background thread; buttons must change on the main one.
+        Task { @MainActor in
+            self.updateSpeakButton(isSpeaking: false)
+        }
     }
 
     // MARK: - Navigation
