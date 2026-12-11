@@ -3,6 +3,7 @@
     <device id="retina6_3" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -137,8 +138,97 @@
             </objects>
             <point key="canvasLocation" x="881" y="-38"/>
         </scene>
+        <!--Add Recipe-->
+        <scene sceneID="sZS-Hm-vlO">
+            <objects>
+                <viewController storyboardIdentifier="AddRecipeVC" id="p1V-Aa-J6u" customClass="AddRecipeViewController" customModule="PantryChef" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="U54-Ay-sKA">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" keyboardDismissMode="onDrag" translatesAutoresizingMaskIntoConstraints="NO" id="uRE-fJ-zQ3">
+                                <rect key="frame" x="0.0" y="116" width="402" height="724"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="DGW-XN-12X">
+                                        <rect key="frame" x="20" y="20" width="362" height="101"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4Cr-vk-9pc">
+                                                <rect key="frame" x="0.0" y="0.0" width="362" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingredients" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JN7-6H-pCY">
+                                                <rect key="frame" x="0.0" y="40.333333333333343" width="362" height="20.333333333333329"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Steps" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mhv-Cb-PYE">
+                                                <rect key="frame" x="0.0" y="80.666666666666657" width="362" height="20.333333333333329"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="DGW-XN-12X" firstAttribute="bottom" secondItem="tLg-dj-Mnu" secondAttribute="bottom" constant="-24" id="5Q2-3I-YLP"/>
+                                    <constraint firstItem="DGW-XN-12X" firstAttribute="trailing" secondItem="tLg-dj-Mnu" secondAttribute="trailing" constant="-20" id="EVT-oU-rMO"/>
+                                    <constraint firstItem="DGW-XN-12X" firstAttribute="width" secondItem="e7w-jw-T0f" secondAttribute="width" constant="-40" id="XYS-Ot-xdg"/>
+                                    <constraint firstItem="DGW-XN-12X" firstAttribute="leading" secondItem="tLg-dj-Mnu" secondAttribute="leading" constant="20" id="ge2-lv-aB1"/>
+                                    <constraint firstItem="DGW-XN-12X" firstAttribute="top" secondItem="tLg-dj-Mnu" secondAttribute="top" constant="20" id="w0U-Du-G4c"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="tLg-dj-Mnu"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="e7w-jw-T0f"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="ULX-6c-S7F"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="uRE-fJ-zQ3" firstAttribute="bottom" secondItem="ULX-6c-S7F" secondAttribute="bottom" id="GHM-J1-0LR"/>
+                            <constraint firstItem="ULX-6c-S7F" firstAttribute="trailing" secondItem="uRE-fJ-zQ3" secondAttribute="trailing" id="TkZ-3a-TkG"/>
+                            <constraint firstItem="uRE-fJ-zQ3" firstAttribute="top" secondItem="ULX-6c-S7F" secondAttribute="top" id="mFE-9N-go0"/>
+                            <constraint firstItem="uRE-fJ-zQ3" firstAttribute="leading" secondItem="ULX-6c-S7F" secondAttribute="leading" id="yxY-ch-K9P"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Add Recipe" largeTitleDisplayMode="never" id="Tok-Od-5be">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="oLi-UG-YOs">
+                            <color key="tintColor" name="AccentColor"/>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" systemItem="save" id="8l0-Qa-7fG">
+                            <color key="tintColor" name="AccentColor"/>
+                        </barButtonItem>
+                    </navigationItem>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="8EH-cZ-nBO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2294.0298507462685" y="118.76430205949656"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="OUY-W5-Ane">
+            <objects>
+                <navigationController storyboardIdentifier="AddRecipeNav" automaticallyAdjustsScrollViewInsets="NO" id="vm7-GC-iqy" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="vlm-tL-8nB">
+                        <rect key="frame" x="0.0" y="62" width="402" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="p1V-Aa-J6u" kind="relationship" relationship="rootViewController" id="Rae-TU-X79"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="79m-nD-edq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1374.6268656716418" y="118.76430205949656"/>
+        </scene>
     </scenes>
     <resources>
+        <namedColor name="AccentColor">
+            <color red="0.29803921568627451" green="0.68627450980392157" blue="0.31372549019607843" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="secondaryLabelColor">
             <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
