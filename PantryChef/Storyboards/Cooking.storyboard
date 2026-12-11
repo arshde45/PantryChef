@@ -120,11 +120,22 @@
                     <nil key="simulatedBottomBarMetrics"/>
                     <connections>
                         <outlet property="myTableView" destination="wXd-gv-5MP" id="BS5-sx-rwE"/>
+                        <segue destination="YdZ-6c-lBo" kind="show" identifier="MatchSegueToRecipeDetail" id="Z1c-j2-gt8"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="138.1679389312977" y="130.98591549295776"/>
+        </scene>
+        <!--RecipeDetailVC-->
+        <scene sceneID="PRT-Xg-WPg">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Recipes" referencedIdentifier="RecipeDetailVC" id="YdZ-6c-lBo" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="UFh-Ol-aAr"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="O5Y-RV-ikr" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="881" y="-38"/>
         </scene>
     </scenes>
     <resources>
