@@ -43,6 +43,9 @@
                                 <buttonConfiguration key="configuration" style="filled" title="What Can I Cook?">
                                     <fontDescription key="titleFontDescription" type="boldSystem" pointSize="17"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <segue destination="IyS-PK-n3Q" kind="show" identifier="PantrySegueToWhatCanICook" id="3Zd-rj-B63"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="6 items - Sorted by expiry date" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qbw-6M-LDh">
                                 <rect key="frame" x="20" y="741" width="188" height="16"/>
@@ -131,6 +134,16 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="73P-7M-xcn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1713.740458015267" y="-377.46478873239437"/>
+        </scene>
+        <!--WhatCanICookVC-->
+        <scene sceneID="skR-qz-lVz">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Cooking" referencedIdentifier="WhatCanICookVC" id="IyS-PK-n3Q" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="E2K-8U-RwW"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="pAZ-IP-bdp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1707" y="108"/>
         </scene>
         <!--Add Pantry Item-->
         <scene sceneID="tc6-l0-Htx">
@@ -299,7 +312,7 @@
     <resources>
         <image name="archivebox" catalog="system" width="128" height="111"/>
         <systemColor name="secondaryLabelColor">
-            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
