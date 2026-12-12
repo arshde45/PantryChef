@@ -19,6 +19,9 @@ class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate 
     
     /// Reads this recipe's ingredients (Savleen's class).
     let ingredientStore = IngredientStore()
+    
+    // Reads the pantry so we can tell which ingredients the user already has.
+    let pantryStore = PantryStore()
 
     /// The recipe being shown.
     var recipe : Recipe?
@@ -285,11 +288,45 @@ class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate 
     {
         performSegue(withIdentifier: "DetailSegueToSource", sender: self)
     }
-
-    /// Adds missing ingredients to the shopping list. Completed in A5.
+    // Returns the ingredients of this recipe that are not in the pantry.
+    func findMissingIngredients() -> NSMutableArray
+    {
+        let missing = NSMutableArray()
+        // Re-read the pantry so items just added on the Pantry tab are counted.
+        pantryStore.readPantryFromDatabase()
+        let ingredients = ingredientStore.readIngredients(recipeID: recipe?.id ?? 0)
+        for item in ingredients {
+            let ingredient = item as! Ingredient
+            let ingName = (ingredient.name ?? "").lowercased()
+            var found = false
+            for p in mainDelegate.pantryItems {
+                let pantryName = ((p as! PantryItem).name ?? "").lowercased()
+                // Loose match so "Chicken" in the pantry covers "chicken breast".
+                if !pantryName.isEmpty && (ingName.contains(pantryName) || pantryName.contains(ingName)) {
+                    found = true
+                    break
+                }
+            }
+            if !found { missing.add(ingredient) }
+        }
+        return missing
+    }
+    /// Shows which ingredients are missing from the pantry. Saving them to the Shopping List is added in A5 once ShoppingStore exists.
     @objc func addMissing()
     {
-        showAlert(title: "Coming soon", message: "This will work once the Shopping List is connected.")
+        let missing = findMissingIngredients()
+        // Nothing missing means the user can cook right away.
+        if missing.count == 0 {
+            showAlert(title: "All set", message: "You have everything for this recipe.")
+            return
+        }
+        // Build a readable list of names for the alert.
+        var names: [String] = []
+        for item in missing {
+            names.append((item as! Ingredient).name ?? "")
+        }
+        // TODO A5: save these to the Shopping List once Paviter's ShoppingStore is in.
+        showAlert(title: "Missing \(missing.count) items", message: names.joined(separator: "\n"))
     }
 
     /// Shows a simple alert with an OK button.
