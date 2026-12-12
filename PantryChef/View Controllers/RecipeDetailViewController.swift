@@ -16,6 +16,9 @@ class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate 
 
     /// Finds the recipe by its ID.
     let recipeStore = RecipeStore()
+    
+    /// Reads this recipe's ingredients (Savleen's class).
+    let ingredientStore = IngredientStore()
 
     /// The recipe being shown.
     var recipe : Recipe?
@@ -252,16 +255,27 @@ class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate 
             imgRecipe.contentMode = .center
         }
     }
-
-    /// Lists the recipe's ingredients. Completed in A5 with Savleen's IngredientStore.
+    /// Lists the recipe's ingredients, name on the left and amount on the right.
     func showIngredients()
     {
         clearRows(stack: stkIngredients)
-        let lblWaiting = UILabel()
-        lblWaiting.text = "Ingredients will appear here."
-        lblWaiting.font = UIFont.systemFont(ofSize: 15)
-        lblWaiting.textColor = .secondaryLabel
-        stkIngredients.addArrangedSubview(lblWaiting)
+
+        let ingredients = ingredientStore.readIngredients(recipeID: recipe?.id ?? 0)
+
+        // A recipe saved without ingredients should say so, not show a blank gap.
+        if ingredients.count == 0 {
+            let lblEmpty = UILabel()
+            lblEmpty.text = "No ingredients saved for this recipe."
+            lblEmpty.font = UIFont.systemFont(ofSize: 15)
+            lblEmpty.textColor = .secondaryLabel
+            stkIngredients.addArrangedSubview(lblEmpty)
+            return
+        }
+
+        for item in ingredients {
+            let ingredient = item as! Ingredient
+            stkIngredients.addArrangedSubview(makeIngredientRow(name: ingredient.name ?? "", amount: ingredient.amount ?? ""))
+        }
     }
 
     // MARK: - Buttons
