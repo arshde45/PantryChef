@@ -117,7 +117,11 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Recipes" id="gSj-2Y-aW4">
-                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="G2V-NC-UXX"/>
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="G2V-NC-UXX">
+                            <connections>
+                                <segue destination="xfh-ah-00c" kind="presentation" id="JEb-kT-tVg"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
                     <connections>
                         <outlet property="lblCount" destination="zy5-re-Tzn" id="6LQ-RR-ktB"/>
@@ -131,6 +135,14 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nDU-nT-ZC8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1029.7709923664122" y="124.64788732394366"/>
+        </scene>
+        <!--AddRecipeNav-->
+        <scene sceneID="nP4-wT-DJy">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Cooking" referencedIdentifier="AddRecipeNav" id="xfh-ah-00c" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="VbL-VO-aGV" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1194" y="521"/>
         </scene>
         <!--Web View Controller-->
         <scene sceneID="IyJ-Hy-Y5B">
@@ -208,7 +220,7 @@
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="G0i-S1-saA"/>
+        <segue reference="WSg-ln-sNr"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="book" catalog="system" width="128" height="103"/>
