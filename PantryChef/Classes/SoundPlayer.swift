@@ -12,10 +12,13 @@ import AudioToolbox
 
 class SoundPlayer: NSObject {
 
+    /// The current player. Kept as a field because a local player stops as soon as the method ends.
     var audioPlayer : AVAudioPlayer?
 
+    /// Plays a sound file from the app bundle, e.g. playSound(named: "timer_done", ext: "aiff").
     func playSound(named: String, ext: String)
     {
+        // If the file isn't in the bundle, still give the user a sound.
         guard let url = Bundle.main.url(forResource: named, withExtension: ext) else {
             print("Sound file \(named).\(ext) not found")
             AudioServicesPlaySystemSound(1005)
@@ -23,6 +26,7 @@ class SoundPlayer: NSObject {
         }
 
         do {
+            // Playback category means the sound plays even with the silent switch on.
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
             try AVAudioSession.sharedInstance().setActive(true)
             audioPlayer = try AVAudioPlayer(contentsOf: url)
@@ -34,6 +38,7 @@ class SoundPlayer: NSObject {
         }
     }
 
+    /// Stops the sound if one is playing.
     func stopSound()
     {
         audioPlayer?.stop()
