@@ -15,6 +15,7 @@
                     <tabBarItem key="tabBarItem" title="Shopping" image="cart" catalog="system" id="61I-zQ-35N"/>
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="J1B-9E-LfS">
+                        <rect key="frame" x="0.0" y="59" width="393" height="106"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -121,7 +122,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0TI-4d-WUT">
-                                <rect key="frame" x="20" y="698" width="353" height="34.333333333333371"/>
+                                <rect key="frame" x="20" y="698" width="353" height="63"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="zqG-JY-FGA"/>
                                 </constraints>
