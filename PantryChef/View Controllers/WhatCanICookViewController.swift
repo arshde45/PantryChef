@@ -94,6 +94,7 @@ class WhatCanICookViewController: UIViewController, UITableViewDataSource, UITab
         return 100
     }
 
+    
     /// Displays the matching information for one recipe.
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell
     {
@@ -108,6 +109,20 @@ class WhatCanICookViewController: UIViewController, UITableViewDataSource, UITab
 
         tableCell.lblDetail.text = "\(category) · \(prepTime) min"
         tableCell.lblPercent.text = "\(match.percent)%"
+
+        // Red indicates that none of the required ingredients are available.
+        if match.percent == 0 {
+
+            tableCell.lblPercent.textColor = .systemRed
+            tableCell.lblPercent.backgroundColor =
+                UIColor.systemRed.withAlphaComponent(0.12)
+
+        } else {
+
+            tableCell.lblPercent.textColor = .systemGreen
+            tableCell.lblPercent.backgroundColor =
+                UIColor.systemGreen.withAlphaComponent(0.12)
+        }
 
         // Green indicates that no additional ingredients are needed.
         if match.missing.isEmpty {

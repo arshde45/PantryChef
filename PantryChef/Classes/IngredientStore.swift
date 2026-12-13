@@ -147,4 +147,39 @@ class IngredientStore: NSObject {
 
         return returnCode
     }
+    
+    
+    /// Removes a recipe and all its associated ingredients from SQLite.
+    func deleteRecipeRecords(recipeID: Int) -> Bool
+    {
+        var db : OpaquePointer? = nil
+        var returnCode : Bool = false
+
+        if sqlite3_open(mainDelegate.databasePath, &db) == SQLITE_OK {
+
+            // Both deletions must succeed to avoid leaving
+            // ingredients without a corresponding recipe.
+            let query = """
+                BEGIN TRANSACTION;
+                DELETE FROM ingredients WHERE RecipeID = \(recipeID);
+                DELETE FROM recipes WHERE ID = \(recipeID);
+                COMMIT;
+                """
+
+            if sqlite3_exec(db, query, nil, nil, nil) == SQLITE_OK {
+                returnCode = true
+            } else {
+                sqlite3_exec(db, "ROLLBACK;", nil, nil, nil)
+                print("Could not remove incomplete recipe.")
+            }
+
+        } else {
+            print("Unable to open database.")
+        }
+
+        sqlite3_close(db)
+
+        return returnCode
+    }
+
 }
