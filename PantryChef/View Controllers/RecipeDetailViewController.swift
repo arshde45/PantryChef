@@ -2,8 +2,10 @@
 //  RecipeDetailViewController.swift
 //  PantryChef
 //
-//  Created by Abhishek Abhishek on 2026-12-10.
+//  Author: Abhishek Chauhan
+//  Description: Recipe detail with photo, ingredients, numbered steps, source link, Add Missing to Shopping List and Read Aloud.
 //
+
 import UIKit
 import AVFoundation
 
@@ -20,7 +22,7 @@ class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate 
     /// Reads this recipe's ingredients (Savleen's class).
     let ingredientStore = IngredientStore()
     
-    // Reads the pantry so we can tell which ingredients the user already has.
+    /// Reads the pantry so we can tell which ingredients the user already has.
     let pantryStore = PantryStore()
 
     /// The recipe being shown.
@@ -288,7 +290,8 @@ class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate 
     {
         performSegue(withIdentifier: "DetailSegueToSource", sender: self)
     }
-    // Returns the ingredients of this recipe that are not in the pantry.
+
+    /// Returns the ingredients of this recipe that are not in the pantry.
     func findMissingIngredients() -> NSMutableArray
     {
         let missing = NSMutableArray()
@@ -311,7 +314,8 @@ class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate 
         }
         return missing
     }
-    /// Shows which ingredients are missing from the pantry. Saving them to the Shopping List is added in A5 once ShoppingStore exists.
+
+    /// Finds ingredients not in the pantry and adds them to Paviter's Shopping List.
     @objc func addMissing()
     {
         let missing = findMissingIngredients()
@@ -325,8 +329,23 @@ class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate 
         for item in missing {
             names.append((item as! Ingredient).name ?? "")
         }
-        // TODO A5: save these to the Shopping List once Paviter's ShoppingStore is in.
-        showAlert(title: "Missing \(missing.count) items", message: names.joined(separator: "\n"))
+        // Add each missing item to the Shopping List, skipping ones already on it.
+        let shoppingStore = ShoppingStore()
+        var added = 0
+        for item in missing {
+            let ing = item as! Ingredient
+            // Skip duplicates so tapping twice doesn't add everything again.
+            if shoppingStore.itemExists(name: ing.name ?? "") { continue }
+            let newItem = ShoppingItem()
+            newItem.initWithData(theRow: 0, theName: ing.name ?? "", theQuantity: ing.amount ?? "", theChecked: false)
+            if shoppingStore.insertShoppingItem(item: newItem) { added += 1 }
+        }
+        // Tell the user what happened, including when everything was already on the list.
+        if added == 0 {
+            showAlert(title: "Already on your list", message: names.joined(separator: "\n"))
+        } else {
+            showAlert(title: "Added \(added) to Shopping List", message: names.joined(separator: "\n"))
+        }
     }
 
     /// Shows a simple alert with an OK button.
@@ -396,4 +415,4 @@ class RecipeDetailViewController: UIViewController, AVSpeechSynthesizerDelegate 
             webScreen.title = "Source"
         }
     }
-} 
+}

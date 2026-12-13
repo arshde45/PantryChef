@@ -2,7 +2,8 @@
 //  RecipeStore.swift
 //  PantryChef
 //
-//  Created by Abhishek Abhishek on 2026-12-10.
+//  Author: Abhishek Chauhan
+//  Description: SQLite access for the recipes table: read all, insert, and find one recipe by ID.
 //
 
 import UIKit

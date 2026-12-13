@@ -2,7 +2,8 @@
 //  WebViewController.swift
 //  PantryChef
 //
-//  Created by Abhishek Abhishek on 2026-12-10.
+//  Author: Abhishek Chauhan
+//  Description: WKWebView screen that opens a recipe's original source page with a loading spinner.
 //
 
 import UIKit

@@ -2,8 +2,10 @@
 //  RecipeListViewController.swift
 //  PantryChef
 //
-//  Created by Abhishek Abhishek on 2026-12-10.
+//  Author: Abhishek Chauhan
+//  Description: Recipes tab home. Lists saved recipes with search, opens detail, Add Recipe and Discover.
 //
+
 import UIKit
 
 class RecipeListViewController: UIViewController, UITableViewDataSource, UITableViewDelegate, UISearchBarDelegate {
@@ -36,6 +38,7 @@ class RecipeListViewController: UIViewController, UITableViewDataSource, UITable
     /// Runs once when the screen is first created.
     override func viewDidLoad() {
         super.viewDidLoad()
+        // Outlets, delegates and the cell are all set up in Recipes.storyboard.
     }
 
     /// Runs every time the Recipes tab comes on screen.
@@ -102,9 +105,10 @@ class RecipeListViewController: UIViewController, UITableViewDataSource, UITable
 
     // MARK: - My Recipes / Discover
 
-    /// Opens the Discover web page when the second segment is picked.
+    /// Opens Paviter's Discover screen (online recipe search) when the second segment is picked.
     @IBAction func viewChanged(sender : UISegmentedControl)
     {
+        // Segment 0 is this list, so only Discover needs to move screens.
         if sender.selectedSegmentIndex == 1 {
             performSegue(withIdentifier: "ListSegueToDiscover", sender: self)
         }
@@ -134,67 +138,6 @@ class RecipeListViewController: UIViewController, UITableViewDataSource, UITable
 
         return tableCell
     }
-    
-    
-    /// Author: Savleen Kaur
-    /// Allows the user to delete a recipe by swiping left.
-    func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath)
-    {
-        if editingStyle == .delete {
-
-            let recipe = filteredRecipes[indexPath.row] as! Recipe
-
-            guard let recipeID = recipe.id else {
-                return
-            }
-
-            let ingredientStore = IngredientStore()
-
-            // Remove both the recipe and its ingredients so
-            // unused ingredient records are not left behind.
-            if ingredientStore.deleteRecipeRecords(recipeID: recipeID) {
-
-                let documentsDir = NSSearchPathForDirectoriesInDomains(
-                    .documentDirectory,
-                    .userDomainMask,
-                    true
-                )[0]
-
-                let photoPath = documentsDir.appending("/recipe_\(recipeID).jpg")
-
-                refreshRecipes()
-
-                // Remove the photo because its recipe no longer exists.
-                if FileManager.default.fileExists(atPath: photoPath) {
-
-                    do {
-                        try FileManager.default.removeItem(atPath: photoPath)
-                    } catch {
-                        let alert = UIAlertController(
-                            title: "Photo Error",
-                            message: "Recipe deleted, but its photo could not be removed.",
-                            preferredStyle: .alert
-                        )
-
-                        alert.addAction(UIAlertAction(title: "OK", style: .default))
-                        present(alert, animated: true)
-                    }
-                }
-
-            } else {
-
-                let alert = UIAlertController(
-                    title: "Delete Error",
-                    message: "The recipe could not be deleted.",
-                    preferredStyle: .alert
-                )
-
-                alert.addAction(UIAlertAction(title: "OK", style: .default))
-                present(alert, animated: true)
-            }
-        }
-    }
-
 
     /// Opens Recipe Detail for the tapped recipe.
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -205,11 +148,6 @@ class RecipeListViewController: UIViewController, UITableViewDataSource, UITable
         mainDelegate.selectedRecipeID = recipe.id!
         performSegue(withIdentifier: "ListSegueToDetail", sender: self)
     }
-    /// Gives the web view its address and title before it opens.
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == "ListSegueToDiscover", let webScreen = segue.destination as? WebViewController {
-            webScreen.urlString = "https://www.allrecipes.com"
-            webScreen.title = "Discover"
-        }
-    }
+
+    // Swipe-to-delete lives in RecipeListViewController+Delete.swift (Savleen Kaur).
 }

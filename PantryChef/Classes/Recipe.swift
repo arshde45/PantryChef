@@ -2,7 +2,8 @@
 //  Recipe.swift
 //  PantryChef
 //
-//  Created by Abhishek Abhishek on 2026-12-10.
+//  Author: Abhishek Chauhan
+//  Description: Data class for one recipe row (name, category, prep time, servings, steps, source URL).
 //
 
 import UIKit

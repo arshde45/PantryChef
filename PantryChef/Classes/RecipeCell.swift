@@ -2,7 +2,8 @@
 //  RecipeCell.swift
 //  PantryChef
 //
-//  Created by Abhishek Abhishek on 2026-12-10.
+//  Author: Abhishek Chauhan
+//  Description: Custom table cell for the recipe list showing the name and category/prep time.
 //
 
 import UIKit
