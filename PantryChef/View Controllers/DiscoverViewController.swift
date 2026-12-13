@@ -108,4 +108,18 @@ class DiscoverViewController: UIViewController, UITableViewDataSource, UITableVi
         tableCell.setRecipe(recipe)
         return tableCell
     }
+    
+    /// Tap a result to open its recipe page.
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        selectedRecipe = results[indexPath.row] as? OnlineRecipe
+        performSegue(withIdentifier: "DiscoverSegueToDetail", sender: self)
+    }
+
+    /// Passes the tapped meal to the detail screen before it opens.
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "DiscoverSegueToDetail", let detail = segue.destination as? OnlineRecipeDetailViewController {
+            detail.recipe = selectedRecipe
+        }
+    }
 }

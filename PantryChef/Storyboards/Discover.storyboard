@@ -110,11 +110,53 @@
                         <outlet property="mySearchBar" destination="jS6-Ow-qU1" id="ZPw-Xp-w4e"/>
                         <outlet property="myTableView" destination="mD7-nE-Q1G" id="wu3-Jx-EVf"/>
                         <outlet property="spinner" destination="7XX-TU-kCB" id="kgH-dl-huZ"/>
+                        <segue destination="YjR-SQ-gCY" kind="show" identifier="DiscoverSegueToDetail" id="Qfg-nD-Uym"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="139.69465648854961" y="91.549295774647888"/>
+        </scene>
+        <!--Online Recipe Detail View Controller-->
+        <scene sceneID="d4T-ca-7Es">
+            <objects>
+                <viewController id="YjR-SQ-gCY" customClass="OnlineRecipeDetailViewController" customModule="PantryChef" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="D7s-uf-0aY">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="793"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <wkWebView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TTE-Uc-M1h">
+                                <rect key="frame" x="0.0" y="59" width="393" height="734"/>
+                                <color key="backgroundColor" red="0.36078431370000003" green="0.38823529410000002" blue="0.4039215686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <wkWebViewConfiguration key="configuration">
+                                    <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" none="YES"/>
+                                    <wkPreferences key="preferences"/>
+                                </wkWebViewConfiguration>
+                            </wkWebView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="HL3-i5-JZT">
+                                <rect key="frame" x="178" y="378" width="37" height="37"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="UPC-KZ-LuH"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="TTE-Uc-M1h" firstAttribute="top" secondItem="UPC-KZ-LuH" secondAttribute="top" id="1lc-Vk-wqq"/>
+                            <constraint firstItem="TTE-Uc-M1h" firstAttribute="leading" secondItem="UPC-KZ-LuH" secondAttribute="leading" id="MkK-kw-64E"/>
+                            <constraint firstItem="UPC-KZ-LuH" firstAttribute="bottom" secondItem="TTE-Uc-M1h" secondAttribute="bottom" id="qf2-Mq-Fka"/>
+                            <constraint firstItem="UPC-KZ-LuH" firstAttribute="trailing" secondItem="TTE-Uc-M1h" secondAttribute="trailing" id="qtT-3n-T0w"/>
+                            <constraint firstItem="HL3-i5-JZT" firstAttribute="centerX" secondItem="D7s-uf-0aY" secondAttribute="centerX" id="u6P-UD-0UZ"/>
+                            <constraint firstItem="HL3-i5-JZT" firstAttribute="centerY" secondItem="D7s-uf-0aY" secondAttribute="centerY" id="uvd-X1-n8c"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="Tkg-ZA-o7V"/>
+                    <connections>
+                        <outlet property="myWebView" destination="TTE-Uc-M1h" id="zos-f4-kMO"/>
+                        <outlet property="spinner" destination="HL3-i5-JZT" id="TYd-Vh-8i5"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="bxO-yt-pe5" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1002" y="118"/>
         </scene>
     </scenes>
     <resources>
