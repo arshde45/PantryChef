@@ -29,14 +29,106 @@
         <!--Timer-->
         <scene sceneID="s0d-6b-0kx">
             <objects>
-                <viewController title="Timer" id="Y6W-OH-hqX" sceneMemberID="viewController">
+                <viewController title="Timer" id="Y6W-OH-hqX" customClass="TimerViewController" customModule="PantryChef" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fch-V6-0pU" customClass="TimerRingView" customModule="PantryChef" customModuleProvider="target">
+                                <rect key="frame" x="60" y="181" width="240" height="240"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="10:00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ixh-L3-yfn">
+                                        <rect key="frame" x="98.666666666666671" y="110" width="43.000000000000014" height="20.333333333333343"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Remaining" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FvR-ls-Lhl">
+                                        <rect key="frame" x="84.333333333333314" y="134.33333333333331" width="71.666666666666686" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="240" id="BJS-Pm-vAk"/>
+                                    <constraint firstAttribute="width" constant="240" id="CaF-b5-nLZ"/>
+                                    <constraint firstItem="FvR-ls-Lhl" firstAttribute="top" secondItem="ixh-L3-yfn" secondAttribute="bottom" constant="4" id="Jd3-Ai-y5O"/>
+                                    <constraint firstItem="FvR-ls-Lhl" firstAttribute="centerX" secondItem="fch-V6-0pU" secondAttribute="centerX" id="LnU-0S-VGh"/>
+                                    <constraint firstItem="ixh-L3-yfn" firstAttribute="centerY" secondItem="fch-V6-0pU" secondAttribute="centerY" id="akT-fo-NKf"/>
+                                    <constraint firstItem="ixh-L3-yfn" firstAttribute="centerX" secondItem="fch-V6-0pU" secondAttribute="centerX" id="zwP-Po-Kue"/>
+                                </constraints>
+                            </view>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="oyz-C1-1qv">
+                                <rect key="frame" x="20" y="445" width="320" height="32"/>
+                                <segments>
+                                    <segment title="Pasta"/>
+                                    <segment title="Eggs"/>
+                                    <segment title="Rice"/>
+                                    <segment title="Custom"/>
+                                </segments>
+                                <connections>
+                                    <action selector="presetChangedWithSender:" destination="Y6W-OH-hqX" eventType="valueChanged" id="dah-1Q-5OU"/>
+                                </connections>
+                            </segmentedControl>
+                            <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vIx-Cm-Pgi">
+                                <rect key="frame" x="20" y="484" width="320" height="150"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="150" id="F6f-Cd-O8X"/>
+                                </constraints>
+                            </pickerView>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="jwA-5K-ojF">
+                                <rect key="frame" x="20" y="650" width="320" height="34.333333333333371"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="J4E-Gf-IM3">
+                                        <rect key="frame" x="0.0" y="0.0" width="154" height="34.333333333333336"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Start"/>
+                                        <connections>
+                                            <action selector="startPauseWithSender:" destination="Y6W-OH-hqX" eventType="primaryActionTriggered" id="zVT-Mt-CFu"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qPF-Sb-bZp">
+                                        <rect key="frame" x="166" y="0.0" width="154" height="34.333333333333336"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="gray" title="Reset"/>
+                                        <connections>
+                                            <action selector="resetTimerWithSender:" destination="Y6W-OH-hqX" eventType="primaryActionTriggered" id="d5i-XO-eEL"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="50" id="G2b-LQ-ham"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="vIx-Cm-Pgi" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="0XT-tx-pXx"/>
+                            <constraint firstItem="oyz-C1-1qv" firstAttribute="top" secondItem="fch-V6-0pU" secondAttribute="bottom" constant="24" id="0gG-g0-rSM"/>
+                            <constraint firstItem="oyz-C1-1qv" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="4L8-Qx-Dcc"/>
+                            <constraint firstItem="jwA-5K-ojF" firstAttribute="top" secondItem="vIx-Cm-Pgi" secondAttribute="bottom" constant="16" id="98b-0r-9Zn"/>
+                            <constraint firstItem="vIx-Cm-Pgi" firstAttribute="top" secondItem="oyz-C1-1qv" secondAttribute="bottom" constant="8" id="Kq3-9u-Zty"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="oyz-C1-1qv" secondAttribute="trailing" constant="20" id="KyI-N0-5fH"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="jwA-5K-ojF" secondAttribute="trailing" constant="20" id="V1q-gJ-aXf"/>
+                            <constraint firstItem="jwA-5K-ojF" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="lT8-DN-2QW"/>
+                            <constraint firstItem="fch-V6-0pU" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="oL4-5A-TKh"/>
+                            <constraint firstAttribute="trailing" secondItem="vIx-Cm-Pgi" secondAttribute="trailing" constant="20" id="sPw-9u-e6C"/>
+                            <constraint firstItem="fch-V6-0pU" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="16" id="u3r-zn-2fF"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Cooking Timer" id="X0c-FJ-Esr"/>
+                    <connections>
+                        <outlet property="btnReset" destination="qPF-Sb-bZp" id="rwH-RM-3Sl"/>
+                        <outlet property="btnStart" destination="J4E-Gf-IM3" id="aHk-wg-h4u"/>
+                        <outlet property="lblState" destination="FvR-ls-Lhl" id="qs3-gX-qSt"/>
+                        <outlet property="lblTime" destination="ixh-L3-yfn" id="xeN-sL-gbF"/>
+                        <outlet property="pkTime" destination="vIx-Cm-Pgi" id="4Ox-F5-fvy"/>
+                        <outlet property="ringView" destination="fch-V6-0pU" id="0SY-MF-EkB"/>
+                        <outlet property="segPreset" destination="oyz-C1-1qv" id="QdN-aq-sV3"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -45,6 +137,9 @@
     </scenes>
     <resources>
         <image name="timer" catalog="system" width="128" height="128"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
