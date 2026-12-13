@@ -128,8 +128,8 @@
                         <outlet property="mySearchBar" destination="B3x-8R-q1F" id="yBX-yd-GgD"/>
                         <outlet property="myTableView" destination="r5C-Se-aeP" id="204-xp-DOn"/>
                         <outlet property="segView" destination="75a-eU-pGW" id="gC1-R3-xIL"/>
-                        <segue destination="n9M-t3-BfB" kind="show" identifier="ListSegueToDiscover" id="WSg-ln-sNr"/>
                         <segue destination="81P-WR-rl4" kind="show" identifier="ListSegueToDetail" id="DBk-bi-Ot1"/>
+                        <segue destination="9Mf-KW-S4M" kind="show" identifier="ListSegueToDiscover" id="kou-9e-hQk"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nDU-nT-ZC8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -143,6 +143,16 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="VbL-VO-aGV" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1194" y="521"/>
+        </scene>
+        <!--Discover-->
+        <scene sceneID="dBS-8e-Umf">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Discover" id="9Mf-KW-S4M" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="vqi-a2-IPU"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="AHE-tu-u0f" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="468" y="606"/>
         </scene>
         <!--Web View Controller-->
         <scene sceneID="IyJ-Hy-Y5B">
@@ -219,13 +229,10 @@
             <point key="canvasLocation" x="2682" y="125"/>
         </scene>
     </scenes>
-    <inferredMetricsTieBreakers>
-        <segue reference="WSg-ln-sNr"/>
-    </inferredMetricsTieBreakers>
     <resources>
         <image name="book" catalog="system" width="128" height="103"/>
         <systemColor name="secondaryLabelColor">
-            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

@@ -207,8 +207,7 @@ class RecipeListViewController: UIViewController, UITableViewDataSource, UITable
     }
     /// Gives the web view its address and title before it opens.
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == "ListSegueToDiscover" {
-            let webScreen = segue.destination as! WebViewController
+        if segue.identifier == "ListSegueToDiscover", let webScreen = segue.destination as? WebViewController {
             webScreen.urlString = "https://www.allrecipes.com"
             webScreen.title = "Discover"
         }
