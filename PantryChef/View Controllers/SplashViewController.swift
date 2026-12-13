@@ -15,7 +15,7 @@ class SplashViewController: UIViewController {
     /// Stack holding the logo, title and tagline, animated as one group.
     @IBOutlet var stackLogo : UIStackView!
 
-    /// Green pan icon above the app name.
+    /// PantryChef logo above the app name.
     @IBOutlet var imgLogo : UIImageView!
 
     /// "PantryChef" title.
@@ -32,9 +32,9 @@ class SplashViewController: UIViewController {
     /// Sets up the logo and hides it, ready for the animation.
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Falls back to fork.knife in case frying.pan isn't available.
-        imgLogo.image = UIImage(systemName: "frying.pan") ?? UIImage(systemName: "fork.knife")
+        
+        // Use the PantryChef logo to match the app icon.
+        imgLogo.image = UIImage(named: "PantryChefLogo")?.withRenderingMode(.alwaysTemplate)
         imgLogo.tintColor = UIColor(named: "AccentColor") ?? UIColor.systemGreen
         imgLogo.contentMode = .scaleAspectFit
 
